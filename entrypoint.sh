@@ -23,7 +23,10 @@ if [ "$GAME" = ctf ] && [ ! -e "$Q2/ctf/pak0.pak" ]; then
   echo "GAME=ctf needs ctf/pak0.pak under /gamedata/ctf." >&2
   exit 1
 fi
+# Yamagi joins the command line without quoting, so values with spaces go through a generated cfg.
+GDIR="$Q2/$GAME"; mkdir -p "$GDIR"
+printf 'set hostname "%s"\n' "$(printf %s "$HOSTNAME" | tr -d '"')" > "$GDIR/docker.cfg"
 cd "$Q2"
 # -portable keeps configs and logs in /q2 instead of ~/.yq2
 exec ./q2ded -portable +set dedicated 1 +set deathmatch 1 +set game "$([ "$GAME" = baseq2 ] && echo "" || echo "$GAME")" \
-  +set port "$PORT" +set maxclients "$MAXCLIENTS" +exec server.cfg +set hostname "$HOSTNAME" ${EXTRA_ARGS} +map "$START_MAP"
+  +set port "$PORT" +set maxclients "$MAXCLIENTS" +exec server.cfg +exec docker.cfg ${EXTRA_ARGS} +map "$START_MAP"
