@@ -26,4 +26,4 @@ fi
 cd "$Q2"
 # -portable keeps configs and logs in /q2 instead of ~/.yq2
 exec ./q2ded -portable +set dedicated 1 +set deathmatch 1 +set game "$([ "$GAME" = baseq2 ] && echo "" || echo "$GAME")" \
-  +set port "$PORT" +set hostname "$HOSTNAME" +set maxclients "$MAXCLIENTS" +exec server.cfg ${EXTRA_ARGS} +map "$START_MAP"
+  +set port "$PORT" +set maxclients "$MAXCLIENTS" +exec server.cfg +set hostname "$HOSTNAME" ${EXTRA_ARGS} +map "$START_MAP"
