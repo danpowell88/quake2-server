@@ -1,7 +1,7 @@
 # Quake II dedicated server: Yamagi Quake II q2ded + deathmatch game module + official CTF, from source.
 # No game data is included.
-ARG YQ2_VERSION=QUAKE2_8_70
-ARG CTF_VERSION=CTF_1_13
+ARG YQ2_VERSION=QUAKE2_8_81
+ARG CTF_VERSION=CTF_1_14
 
 FROM debian:trixie-slim AS build
 ARG YQ2_VERSION
